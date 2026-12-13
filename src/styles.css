@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+
+/* index.html et src/ui/theme.ts posent toujours data-theme : clair ou sombre. */
+:root {
+  --fond: #f1f5ee; --surface: #ffffff; --surface-2: #e4ece1; --encre: #12231b; --encre-2: #485a50; --ligne: #d8e1d5;
+  --marque: #0f744a; --marque-doux: #dbf0e3; --sur-marque: #ffffff;
+  --vif: #c5f04a; --sur-vif: #12290a;
+  --heros: #0c3d2c; --colline: #14533c; --colline-2: #1f6d4c; --sur-heros: #f4fbef; --sur-heros-2: #b9d9c8;
+  --reproduction: #ad2569; --reproduction-doux: #fbe3ee;
+  --sante: #2256b3; --sante-doux: #e1eafb;
+  --hygiene: #0a6778; --hygiene-doux: #d9f0f3;
+  --alimentation: #874c00; --alimentation-doux: #fdeacb;
+  --urgence: #b2241a; --urgence-doux: #fde4e0;
+  color-scheme: light;
+}
+:root[data-theme='sombre'] {
+  --fond: #0a1410; --surface: #13211a; --surface-2: #1e3027; --encre: #eaf3ec; --encre-2: #a9beb2; --ligne: #263a30;
+  --marque: #5fd39a; --marque-doux: #17382a; --sur-marque: #06231a;
+  --heros: #0d3024; --colline: #134031; --colline-2: #1a5340; --sur-heros: #f0f8ee; --sur-heros-2: #aecfbe;
+  --reproduction: #ff94c4; --reproduction-doux: #3b1c2c;
+  --sante: #9abcff; --sante-doux: #1a2a49;
+  --hygiene: #74d5e5; --hygiene-doux: #12343c;
+  --alimentation: #f5bf68; --alimentation-doux: #392a10;
+  --urgence: #ffa094; --urgence-doux: #421e1a;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-fond: var(--fond);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-encre: var(--encre);
+  --color-encre-2: var(--encre-2);
+  --color-ligne: var(--ligne);
+  --color-marque: var(--marque);
+  --color-marque-doux: var(--marque-doux);
+  --color-sur-marque: var(--sur-marque);
+  --color-vif: var(--vif);
+  --color-sur-vif: var(--sur-vif);
+  --color-heros: var(--heros);
+  --color-colline: var(--colline);
+  --color-colline-2: var(--colline-2);
+  --color-sur-heros: var(--sur-heros);
+  --color-sur-heros-2: var(--sur-heros-2);
+  --color-reproduction: var(--reproduction);
+  --color-reproduction-doux: var(--reproduction-doux);
+  --color-sante: var(--sante);
+  --color-sante-doux: var(--sante-doux);
+  --color-hygiene: var(--hygiene);
+  --color-hygiene-doux: var(--hygiene-doux);
+  --color-alimentation: var(--alimentation);
+  --color-alimentation-doux: var(--alimentation-doux);
+  --color-urgence: var(--urgence);
+  --color-urgence-doux: var(--urgence-doux);
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-titre: 'Bricolage Grotesque Variable', 'Figtree Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html { background: var(--fond); -webkit-tap-highlight-color: transparent; }
+  body { color: var(--encre); font-family: var(--font-sans); font-variant-numeric: tabular-nums; min-height: 100dvh; }
+  :focus-visible { outline: 3px solid var(--sante); outline-offset: 2px; }
+  h1, h2, h3 { font-family: var(--font-titre); }
+  button { cursor: pointer; }
+  input, select, textarea { font-size: 1.0625rem; } /* sous 16 px, iOS zoome tout seul */
+  select { padding-right: 2.5rem !important; text-overflow: ellipsis; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23748a7e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.75rem center; background-size: 1.25rem; }
+  .font-titre + span:not(.block) { margin-inline-start: 0.2em; }
+  dialog { max-width: none; max-height: none; }
+}
+
+@utility appui {
+  transition: transform 120ms ease-out;
+  &:active { transform: scale(0.97); }
+}
+
+/* Le logo se trace, puis se remplit : 850 ms au total. */
+.logo-trace path {
+  stroke: currentColor; stroke-width: 1.5; stroke-dasharray: 1;
+  animation: trace 550ms ease-out both, remplit 300ms 550ms ease-out both;
+}
+@keyframes trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes remplit { from { fill-opacity: 0; } to { fill-opacity: 1; stroke-width: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
+}
+
+.liste-longue > li { content-visibility: auto; contain-intrinsic-size: auto 80px; }
+
+/* Passage continu de la liste à la fiche. */
+::view-transition-group(*) { animation-duration: 260ms; animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
